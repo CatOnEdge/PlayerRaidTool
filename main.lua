@@ -1574,10 +1574,6 @@ do
 end
 
 local ConfigDisplayNames = {
-    ["antiCuffEnabled"] = "Anti-Cuff Enabled";
-    ["antiRagdollEnabled"] = "Anti-Ragdoll Enabled";
-    ["antiTazerEnabled"] = "Anti-Tazer Enabled";
-    ["antiHackBypassEnabled"] = "Anti-Hack Bypass Enabled";
     ["airRollEnabled"] = "Air Roll Enabled";
     ["airPitchEnabled"] = "Air Pitch Enabled";
     ["powerSlideEnabled"] = "Power Slide Enabled";
@@ -1585,6 +1581,7 @@ local ConfigDisplayNames = {
 
 local function drawListEditor(title, listState, isWebhook)
     Iris.PushId(title)
+    Iris.Group()
 
     local selected = Iris.State("")
     local input = Iris.State("")
@@ -1664,6 +1661,7 @@ local function drawListEditor(title, listState, isWebhook)
         Iris.Text({ message:get() })
     end
 
+    Iris.End() -- Group
     Iris.PopId()
 end
 
@@ -2780,7 +2778,6 @@ do
 end
 
 -- Raiding
-local SocialService = game:GetService("SocialService")
 local HttpService = game:GetService("HttpService")
 do
     local notified: {[Player]: boolean} = {}
