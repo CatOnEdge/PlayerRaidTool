@@ -1672,7 +1672,7 @@ Iris:Connect(function()
     --Connected to RunService.Heartbeat (~60 FPS)
 
     local sessionTime = FormatHours(time())
-    local window = Iris.Window({"Emden Hub by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
+    local window = Iris.Window({"Player Raid Tool by @Brycki404 (" .. ver .. ") " .. sessionTime}, {
         size = Iris.State(Vector2.new(600, 550));
         position = Iris.State(Vector2.new(100, 25));
         isOpened = Config.showMainWindow;
@@ -2818,6 +2818,10 @@ do
             ),
             string.format("Experience ID: `%d`", game.GameId),
             string.format("Place ID: `%d`", placeId),
+            string.format(
+                "Game page: [Open on Roblox](https://www.roblox.com/games/%d/)",
+                placeId
+            ),
             string.format("Place version: `%d`", game.PlaceVersion),
             string.format("Job ID: `%s`", jobId ~= "" and jobId or "unavailable"),
             string.format("Players: **%d**", #roster),
