@@ -1,0 +1,2 @@
+-- reference my other dx9 scripts for more information on how to use this script.
+-- dx9Waypoints.lua and dx9.ScripterPanel specifically should be referenced for their menus
