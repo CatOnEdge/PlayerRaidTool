@@ -1,6 +1,4 @@
 # Player Raid Tool
-A lua script used to afk and watch if player joins, then notifies with join links and such.
-
 Copy and paste this into your lua environment to load the script:
 ```lua
 local TryGet = game.HttpGet or game.HttpGetAsync or nil
