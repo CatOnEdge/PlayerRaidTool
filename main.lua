@@ -1595,6 +1595,7 @@ local function drawListEditor(title, listState, isWebhook)
 
     Iris.SeparatorText({ title })
 
+    Iris.Group()
     if #entries > 0 then
         -- Hide the combo preview for webhooks because the selected value is the full URL.
         Iris.Combo({ "Select entry", false, isWebhook }, { index = selected })
@@ -1623,7 +1624,9 @@ local function drawListEditor(title, listState, isWebhook)
     else
         Iris.Text({ "No entries yet." })
     end
+    Iris.End() -- Entries Group
 
+    Iris.Group()
     local hint = if isWebhook then "Paste a Discord webhook URL" else "Enter a Roblox UserId"
     Iris.InputText({ "", hint }, { text = input })
 
@@ -1660,6 +1663,7 @@ local function drawListEditor(title, listState, isWebhook)
     if message:get() ~= "" then
         Iris.Text({ message:get() })
     end
+    Iris.End() -- Input Group
 
     Iris.End() -- Group
     Iris.PopId()
